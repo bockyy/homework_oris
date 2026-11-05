@@ -8,4 +8,4 @@ r = requests.post(url, json={"text": ""})
 print(r.status_code, r.json())          # 400 ...
 
 r = requests.post(url, data={"text": "x"})   # form-data, не JSON
-print(r.status_code, r.json())          # 400
+print(r.status_code, r.json())          # 400`
