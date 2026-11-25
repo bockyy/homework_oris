@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ movie.title }} — Фильмотека{% endblock %}
+{% block content %}
+    <div class="card">
+        <h2>{{ movie.title }}</h2>
+        <p><strong>Жанр:</strong> {{ movie.genre }}</p>
+        <p><strong>Год выхода:</strong> {{ movie.year }}</p>
+        <p>
+            <strong>Режиссёр:</strong>
+            {% if movie.director_name %}
+                {{ movie.director_name }} ({{ movie.director_country }})
+            {% else %}
+                Не указан
+            {% endif %}
+        </p>
+        <p><strong>Описание:</strong><br>{{ movie.description }}</p>
+
+        <div class="actions">
+            <a href="{{ url_for('edit_movie', movie_id=movie.id) }}" class="btn">Редактировать</a>
+            <form class="inline" method="POST" action="{{ url_for('delete_movie', movie_id=movie.id) }}" onsubmit="return confirm('Удалить этот фильм?');">
+                <button type="submit" class="btn btn-danger">Удалить</button>
+            </form>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">Назад к списку</a>
+        </div>
+    </div>
+{% endblock %}

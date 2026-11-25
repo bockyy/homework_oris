@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Режиссёры — Фильмотека{% endblock %}
+{% block content %}
+    <div class="card">
+        <h2>Добавить режиссёра</h2>
+
+        {% if errors %}
+            <div class="errors">
+                {% for error in errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="POST">
+            <div class="field">
+                <label for="name">Имя режиссёра</label>
+                <input id="name" type="text" name="name" value="{{ name }}" placeholder="Например: Гай Ричи">
+            </div>
+
+            <div class="field">
+                <label for="country">Страна</label>
+                <input id="country" type="text" name="country" value="{{ country }}" placeholder="Например: Великобритания">
+            </div>
+
+            <button type="submit" class="btn">Добавить режиссёра</button>
+        </form>
+    </div>
+
+    <h2>Список режиссёров</h2>
+    {% if directors %}
+        {% for director in directors %}
+            <div class="card">
+                <h3>{{ director.name }}</h3>
+                <p><strong>Страна:</strong> {{ director.country }}</p>
+                <p class="muted">Ваших фильмов с этим режиссёром: {{ director.movie_count }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="card">
+            <p>Режиссёров пока нет.</p>
+        </div>
+    {% endif %}
+{% endblock %}
