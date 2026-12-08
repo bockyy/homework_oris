@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Главная — Фильмотека{% endblock %}
+{% block content %}
+    <h2>Мои фильмы</h2>
+
+    <form method="GET" action="{{ url_for('index') }}" class="filters">
+        <input type="text" name="q" value="{{ search }}" placeholder="Поиск по названию или описанию...">
+        <select name="genre">
+            <option value="">Все жанры</option>
+            {% for g in genres %}
+                <option value="{{ g }}" {% if g == genre_filter %}selected{% endif %}>{{ g }}</option>
+            {% endfor %}
+        </select>
+        <input type="number" name="year" value="{{ year_filter }}" placeholder="Год">
+        <select name="sort">
+            <option value="id_desc" {% if sort == 'id_desc' %}selected{% endif %}>Сначала новые</option>
+            <option value="id_asc" {% if sort == 'id_asc' %}selected{% endif %}>Сначала старые</option>
+            <option value="title_asc" {% if sort == 'title_asc' %}selected{% endif %}>По названию (А–Я)</option>
+            <option value="title_desc" {% if sort == 'title_desc' %}selected{% endif %}>По названию (Я–А)</option>
+            <option value="year_desc" {% if sort == 'year_desc' %}selected{% endif %}>Сначала свежие (год)</option>
+            <option value="year_asc" {% if sort == 'year_asc' %}selected{% endif %}>Сначала старые (год)</option>
+        </select>
+        <button type="submit" class="btn">Применить</button>
+        {% if search or genre_filter or year_filter or sort != 'id_desc' %}
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">Сбросить</a>
+        {% endif %}
+    </form>
+
+    {% if movies %}
+        {% for movie in movies %}
+            <div class="card">
+                <h3>{{ movie.title }} ({{ movie.year }})</h3>
+                <p>
+                    <strong>Жанр:</strong> {{ movie.genre }}
+                    {% if movie.director_name %}
+                        | <strong>Режиссёр:</strong> {{ movie.director_name }} ({{ movie.director_country }})
+                    {% endif %}
+                </p>
+                <p>{{ movie.description }}</p>
+                <div class="actions">
+                    <a href="{{ url_for('movie_detail', movie_id=movie.id) }}" class="btn btn-secondary">Подробнее</a>
+                    <a href="{{ url_for('edit_movie', movie_id=movie.id) }}" class="btn btn-secondary">Редактировать</a>
+                    <form class="inline" method="POST" action="{{ url_for('delete_movie', movie_id=movie.id) }}" onsubmit="return confirm('Удалить этот фильм?');">
+                        <button type="submit" class="btn btn-danger">Удалить</button>
+                    </form>
+                </div>
+            </div>
+        {% endfor %}
+{% else %}
+        <div class="card">
+            {% if search or genre_filter or year_filter %}
+                <p>По вашему запросу ничего не найдено. <a href="{{ url_for('index') }}">Сбросить фильтры</a>.</p>
+            {% else %}
+                <p>Фильмов пока нет. <a href="{{ url_for('add_movie') }}">Добавить первый фильм</a>.</p>
+            {% endif %}
+        </div>
+    {% endif %}
+{% endblock %}

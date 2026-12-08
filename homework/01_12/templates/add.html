@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Добавить фильм — Фильмотека{% endblock %}
+{% block content %}
+    <div class="card">
+        <h2>Добавить фильм</h2>
+
+        {% if errors %}
+            <div class="errors">
+                {% for error in errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="POST">
+            <div class="field">
+                <label for="title">Название фильма</label>
+                <input id="title" type="text" name="title" value="{{ form_data.get('title', '') }}" placeholder="Например: Интерстеллар">
+            </div>
+
+            <div class="field">
+                <label for="genre">Жанр</label>
+                <input id="genre" type="text" name="genre" value="{{ form_data.get('genre', '') }}" placeholder="Например: Фантастика">
+            </div>
+
+            <div class="field">
+                <label for="year">Год выхода</label>
+                <input id="year" type="number" name="year" value="{{ form_data.get('year', '') }}" placeholder="Например: 2014">
+            </div>
+
+            <div class="field">
+                <label for="director_id">Режиссёр</label>
+                <select id="director_id" name="director_id">
+                    <option value="">— Не выбран —</option>
+                    {% for director in directors %}
+                        <option value="{{ director.id }}" {% if form_data.get('director_id') == director.id|string %}selected{% endif %}>
+                            {{ director.name }} ({{ director.country }})
+                        </option>
+                    {% endfor %}
+                </select>
+                <p class="muted">Нужного режиссёра нет в списке? <a href="{{ url_for('directors_page') }}">Добавить режиссёра</a></p>
+            </div>
+
+            <div class="field">
+                <label for="description">Описание</label>
+                <textarea id="description" name="description" placeholder="Краткое описание сюжета">{{ form_data.get('description', '') }}</textarea>
+            </div>
+
+            <div class="actions">
+                <button type="submit" class="btn">Добавить</button>
+                <a href="{{ url_for('index') }}" class="btn btn-secondary">Отмена</a>
+            </div>
+        </form>
+    </div>
+{% endblock %}
